@@ -32,3 +32,22 @@ You only need to install Pillow once. Next time, just run `py main.py`.
 - **Practice checkmate.** Pick a random puzzle or set up your own position. The Hard bot plays the defending side.
 - **Replay a match.** Choose **Save recording** after a game, then open **Match recordings**. Click a move on the scoresheet to see the board at that point. It's handy for figuring out exactly when you left your queen hanging.
 - **Change the board.** Open **Settings** to switch the board finish and pieces, adjust move animations, or toggle sounds and legal-move highlights.
+
+## AI Usage
+AI IS USED TO FIND AND CREATE IN GAME ASSETS AND TO GENERATE FINAL .EXE FROM SOURCE CODE
+
+## All Screenshots From Game
+<img width="1095" height="651" alt="image" src="https://github.com/user-attachments/assets/dcac4c90-4eac-4f6c-8419-9d0dad37868d" />  
+This Homepage Contains 3 Buttons With a Aesthetic Japanese Background
+
+<img width="1083" height="659" alt="image" src="https://github.com/user-attachments/assets/203456d8-57a4-4bd9-9613-f42150761bd7" />
+This Settings Page Contains Board Designs Selection , Pieces Style Selection and With Move Animation Settings with Sound Control
+
+<img width="1076" height="659" alt="image" src="https://github.com/user-attachments/assets/263637ff-9707-49db-9d3c-187adf2b4da0" />
+This is Play Menu Where You Can Choose Modes and Also Learn Moves , Also See Old Match Recordings
+
+
+## MY TIP
+Play The Game with all Bots From Easy to Hard and You Will Find Difference and enjoyable While Experiencing Difference Between Them
+
+
