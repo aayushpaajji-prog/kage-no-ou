@@ -2,6 +2,9 @@
 
 Kage no Ō is an offline chess game I built in Python. You can play a friend on the same computer, challenge a bot, or practice finding checkmate. The menus have carved wooden buttons, and the home screen uses a Hiroshige print.
 
+#Itch Link
+https://aayush-paaji.itch.io/kage-no-ou
+
 ## Play on Windows
 
 1. Download `Kage_No_Ou_Compact.exe` (23.48 MB).
