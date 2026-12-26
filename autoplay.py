@@ -1,12 +1,12 @@
+from time import monotonic
+
 from board import uci
 from bots import strategic_autoplay
 from bots.common import Decision
 from mate_search import MateSearch
-from time import monotonic
 
 
 def search_budget(requested, time_left):
-   
     if time_left is None:
         return requested
     delivery_margin = 0.09
@@ -17,12 +17,11 @@ def search_budget(requested, time_left):
 
 
 def mate_move(board, turns, seconds, cancel):
-    
     if turns < 1:
         return None
     proof = MateSearch(board.turn, seconds, 190000, cancel)
     for turns_needed in range(1, turns + 1):
-        
+        # The attacker moves first and delivers mate on the last ply.
         plies_to_search = 2 * turns_needed - 1
         proven, line = proof.solve(board, plies_to_search)
         if proven and line:
@@ -42,7 +41,6 @@ def mate_move(board, turns, seconds, cancel):
 
 
 class AutoplayPosition:
-    
 
     def __init__(self, game, goal):
         self.board = game.board.copy()
@@ -72,15 +70,10 @@ class AutoplayPosition:
         if cancel.is_set():
             return None
         start = now()
-        maximum_seconds = 0.65
-        if self.goal:
-            maximum_seconds = 1.7
+        maximum_seconds = 1.7 if self.goal else 0.65
         allowance = search_budget(maximum_seconds, self.seconds)
         if self.goal:
-            if self.turns is not None:
-                maximum = self.turns
-            else:
-                maximum = 3
+            maximum = self.turns if self.turns is not None else 3
             proof_time = min(1.15, allowance * 0.8)
             try:
                 proof = mate_move(self.board, maximum, proof_time, cancel)
@@ -90,9 +83,8 @@ class AutoplayPosition:
                 return proof
         if cancel.is_set():
             return None
-        spent_in_proof = now() - start
-        time_for_engine = allowance - spent_in_proof
-        fallback_time = max(0.01, time_for_engine)
+        elapsed = now() - start
+        fallback_time = max(0.01, allowance - elapsed)
         decision = strategic_autoplay.choose(
             self.board,
             fallback_time,
@@ -103,7 +95,7 @@ class AutoplayPosition:
         )
         if not self.goal or not decision.claim or cancel.is_set():
             return decision
-       
+
         legal_moves = self.board.legal_moves()
         if decision.move in legal_moves:
             return decision._replace(claim=False)
