@@ -1,4 +1,4 @@
-from board import VALUE
+from board import VALUE, other
 from bots.common import (
     Decision,
     MATE,
@@ -18,9 +18,7 @@ def move_priority(board, move):
     score = 0
     if captured:
         score += 16 * captured - actor
-        guard = shortest_attacker(
-            board, move.end, "b" if board.turn == "w" else "w"
-        )
+        guard = shortest_attacker(board, move.end, other(board.turn))
         if guard is not None:
             score -= max(0, actor - captured)
     if move.promotion:
@@ -46,10 +44,7 @@ def ranked(board, moves, first=None):
             score += 30000
         ordering.append((score, move))
     ordering.sort(reverse=True)
-    ranked_moves = []
-    for item_score, item_move in ordering:
-        ranked_moves.append(item_move)
-    return ranked_moves
+    return [move for score, move in ordering]
 
 
 def evaluate_leaf(board, search, moves, ply, alpha, beta):

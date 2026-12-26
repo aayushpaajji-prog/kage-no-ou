@@ -50,8 +50,7 @@ class Clock:
         if self.started is None:
             return self.spent
         running_time = self.now() - self.started
-        elapsed_time = self.spent + running_time
-        return elapsed_time
+        return self.spent + running_time
 
     def pause(self):
         self.spent = self.elapsed()
@@ -61,15 +60,12 @@ class Clock:
         banked_time = self.remaining[side]
         if banked_time is None or side != self.active:
             return banked_time
-        time_used = self.elapsed()
-        displayed_time = banked_time - time_used
-        return max(0, displayed_time)
+        return max(0, banked_time - self.elapsed())
 
     def flagged(self):
         if self.base is None:
             return False
-        active_time = self.time_left(self.active)
-        return active_time <= 0
+        return self.time_left(self.active) <= 0
 
     def complete_turn(self):
         elapsed_time = self.elapsed()
@@ -79,21 +75,17 @@ class Clock:
             if elapsed_time >= banked_time:
                 raise ValueError("Time expired.")
             charged_time = max(0, elapsed_time - self.delay)
-            balance_change = self.increment - charged_time
-            balance_after_move = banked_time + balance_change
-            self.remaining[moving_side] = balance_after_move
+            self.remaining[moving_side] = banked_time + (self.increment - charged_time)
         self.active = other(moving_side)
         self.spent = 0
         if self.started is not None:
             self.started = self.now()
 
     def snapshot(self):
-        recorded_balances = self.remaining.copy()
-        recorded_time_used = self.elapsed()
         return {
-            "remaining": recorded_balances,
+            "remaining": self.remaining.copy(),
             "active": self.active,
-            "spent": recorded_time_used,
+            "spent": self.elapsed(),
         }
 
     def restore(self, data):
