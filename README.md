@@ -5,13 +5,17 @@ Its A Offline 1v1 Chess Game With Computer bots (Easy , Medium , Hard) and also 
 TO GENERATE FINAL .EXE FROM SOURCE CODE
 
 ## All Screenshots From Game
-<img width="1095" height="651" alt="image" src="https://github.com/user-attachments/assets/dcac4c90-4eac-4f6c-8419-9d0dad37868d" />  
+
+  <img width="1084" height="631" alt="image" src="https://github.com/user-attachments/assets/e4dee419-1da3-4070-920b-569662e89921" />
+
 This Homepage Contains 3 Buttons With a Aesthetic Japanese Background
 
-<img width="1083" height="659" alt="image" src="https://github.com/user-attachments/assets/203456d8-57a4-4bd9-9613-f42150761bd7" />
+<img width="1087" height="650" alt="image" src="https://github.com/user-attachments/assets/d4d31756-0a73-4f71-8032-b6a8cb07c57b" />
+
 This Settings Page Contains Board Designs Selection , Pieces Style Selection and With Move Animation Settings with Sound Control
 
-<img width="1076" height="659" alt="image" src="https://github.com/user-attachments/assets/263637ff-9707-49db-9d3c-187adf2b4da0" />
+<img width="1090" height="651" alt="image" src="https://github.com/user-attachments/assets/2c662e62-11a8-4021-ae74-fe33842ca066" />
+
 This is Main Menu Where You Can Choose Modes and Also Learn Moves , Also See Old Match Recordings
 
 
