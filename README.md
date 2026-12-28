@@ -1,6 +1,9 @@
 # Kage no Ō — King of Shadows
 Its A Offline 1v1 Chess Game With Computer bots (Easy , Medium , Hard) and also added Feature where there we can save recordings of the matches we've played together , I also added Auoplay Bot which autoplayes the match against the bot match so that we can learn it , i also added moves library feature and also added the puzzles like mate in 2 moves 4 moves in a specific logical condition.
 
+## NOTE TO REVIEWERS
+I'm Submitting this project 4th time But i Want to explain you that I found that only source for code writing and time tracking verification are devlogs so i wrote that time to time but i didnt did any commit and i also dont have any kind of documentation rather than Devlogs to prove my time , if you want proof then i can do a lapse recording toverify that i built it own my own and earlier it has AI made assets but i removed it only contains .exe file which is made by ai everything else was made by me plzzz approve my project as I didnt use any kind of ai and in Lapse recording i can make a python game in single sit on my own like flappy bird or any small game . PLZZZ approve it 
+
 ## AI Usage
 TO GENERATE FINAL .EXE FROM SOURCE CODE
 
